@@ -11,7 +11,7 @@ A production-ready graduation registration web page for MCG Career College, feat
 - **Form Validation:** Zod + React Hook Form
 - **Icons:** Lucide React
 - **Fonts:** Outfit (headings) + DM Sans (body) via next/font/google
-- **Deployment Target:** Vercel
+- **Deployment Target:** Vercel or Replit
 
 ## Setup Instructions
 
@@ -106,6 +106,48 @@ Use any future expiry date and any 3-digit CVC.
 2. Create a webhook endpoint at: `https://yourdomain.com/api/webhooks/stripe`
 3. Select event: `checkout.session.completed`
 4. Test with a real $30 payment
+
+## Deploying to Replit
+
+### 1. Import the Project
+
+- Go to [replit.com](https://replit.com) and click **Create Repl**
+- Choose **Import from GitHub** and paste the repository URL
+- Replit will detect the `.replit` and `replit.nix` config files automatically
+
+### 2. Set Secrets (Environment Variables)
+
+In Replit, go to the **Secrets** tab (lock icon in the sidebar) and add:
+
+| Key | Value |
+|---|---|
+| `STRIPE_SECRET_KEY` | `sk_test_...` |
+| `STRIPE_PUBLISHABLE_KEY` | `pk_test_...` |
+| `STRIPE_WEBHOOK_SECRET` | `whsec_...` |
+| `NEXT_PUBLIC_BASE_URL` | Your Replit URL (e.g. `https://your-project.repl.co`) |
+| `ADMIN_PASSWORD` | Your chosen admin password |
+
+**Important:** `NEXT_PUBLIC_BASE_URL` **must** be set to your Replit deployment URL for Stripe payment redirects to work correctly.
+
+### 3. Run
+
+Click the **Run** button. Replit will install dependencies and start the dev server on port 3000. Replit automatically provides a public URL.
+
+### 4. Deploy (Publish)
+
+Click **Deploy** in the top right to publish your Repl. This runs `npm run build && npm start` for a production build.
+
+### 5. Configure Stripe Webhook
+
+In the Stripe Dashboard, create a webhook endpoint pointing to:
+```
+https://your-project.repl.co/api/webhooks/stripe
+```
+Select event: `checkout.session.completed`
+
+### Database Persistence Note
+
+The SQLite database lives on Replit's filesystem. During active development it persists, but it may reset if the Repl is inactive for a long period. For a production deployment with guaranteed persistence, consider migrating to Supabase or another hosted PostgreSQL — the code uses a repository pattern that makes swapping straightforward.
 
 ## Admin Dashboard
 
