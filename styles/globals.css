@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mcg-orange: #E8751A;
+  --color-mcg-orange-hover: #D4680F;
+  --color-mcg-orange-light: #FFF3EB;
+  --color-mcg-dark: #1E1E1E;
+  --color-mcg-charcoal: #333333;
+  --color-mcg-gray: #666666;
+  --color-mcg-teal: #2AAA8A;
+  --color-mcg-teal-hover: #239478;
+  --color-mcg-teal-light: #E8F7F3;
+  --color-mcg-white: #FFFFFF;
+  --color-mcg-off-white: #FAFAFA;
+  --color-mcg-light-gray: #F5F5F5;
+  --color-mcg-border: #E5E5E5;
+  --color-mcg-border-dark: #D0D0D0;
+  --color-mcg-success: #2AAA8A;
+  --color-mcg-error: #DC3545;
+  --color-mcg-warning: #E8751A;
+  --color-mcg-info: #2AAA8A;
+
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  --radius-card: 12px;
+}
+
+:root {
+  --mcg-hero-gradient: linear-gradient(135deg, rgba(30, 30, 30, 0.85) 0%, rgba(232, 117, 26, 0.7) 100%);
+  --mcg-accent-gradient: linear-gradient(135deg, #E8751A 0%, #D4680F 100%);
+}
+
+body {
+  font-family: var(--font-body);
+  color: #333333;
+  background-color: #FAFAFA;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid #E8751A;
+  outline-offset: 2px;
+}
+
+/* Custom stepper buttons */
+.stepper-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 2px solid #2AAA8A;
+  background: white;
+  color: #2AAA8A;
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.stepper-btn:hover {
+  background: #E8F7F3;
+}
+
+.stepper-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Checkbox styling */
+.custom-checkbox {
+  accent-color: #2AAA8A;
+  width: 18px;
+  height: 18px;
+}
+
+/* Animation keyframes */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.6s ease-out forwards;
+}
+
+.animate-delay-200 {
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+.animate-delay-400 {
+  animation-delay: 0.4s;
+  opacity: 0;
+}
